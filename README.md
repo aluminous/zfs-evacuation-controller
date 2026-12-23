@@ -71,13 +71,13 @@ let the workload finish. The order matters: trigger first, evict second.
 An evacuation runs in one of two modes (`spec.mode`, read once when the lock
 is taken):
 
-- **WhenIdle** — the annotation trigger. The transfer starts once the last
+- **WhenIdle** (the annotation trigger). The transfer starts once the last
   pod referencing the PVC is gone, and *no* pod may be created against it
   until the volume has moved. A Deployment/StatefulSet replacement is denied
   at creation and its controller retries until the swap, at which point the
   pod lands on the new node. Volumes are placed independently. This emergency
   mode ignores co-location and does not require a cordon.
-- **WhenClaimed** — the taint trigger, always. The intended sequence is
+- **WhenClaimed** (the taint trigger, always). The intended sequence is
   taint (hard effect), then `kubectl drain`: the evicted consumer's
   replacement is created (the lock allows scheduler-routed pods) and stays
   Pending, because PV affinity pins it to a node that repels pods. That
